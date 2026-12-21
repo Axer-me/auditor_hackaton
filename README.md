@@ -40,11 +40,12 @@ $env:AUDITOR_MODEL_DIR = Join-Path (Get-Location) 'models'
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe scripts/export_demo_report.py
 .\.venv\Scripts\python.exe -m evaluation.benchmark
+.\.venv\Scripts\python.exe -m evaluation.benchmark --e5
 ```
 
-После установки тестовых зависимостей `pytest` проверяет код. Скрипт `export_demo_report.py` запускает аудит синтетического комплекта и сохраняет JSON в `outputs/demo_audit.json`. `evaluation.benchmark` повторяет отдельный эксперимент по сопоставлению требований на 140 синтетических примерах. Для показа двух разных выводов нового модуля загрузите пару DOCX из `samples/result_demo/launches`, а затем пару из `samples/result_demo/delivery`: в обоих отчётах проведено 10 рассылок и 95% писем не доставлены, но требования ТЗ различаются.
+После установки тестовых зависимостей `pytest` проверяет код. Скрипт `export_demo_report.py` запускает аудит синтетического комплекта и сохраняет JSON в `outputs/demo_audit.json`. `evaluation.benchmark` повторяет эксперимент по сопоставлению требований на 140 синтетических примерах; флаг `--e5` требует заранее подготовленной локальной модели. Для показа двух разных выводов нового модуля загрузите пару DOCX из `samples/result_demo/launches`, а затем пару из `samples/result_demo/delivery`: в обоих отчётах проведено 10 рассылок и 95% писем не доставлены, но требования ТЗ различаются.
 
-Описание поддерживаемых проверок — в [docs/checks.md](docs/checks.md). Методика и границы отдельного эксперимента — в [docs/evaluation_report.md](docs/evaluation_report.md). Обезличенные результаты проверки шести комплектов заказчика — в [docs/customer_validation.json](docs/customer_validation.json) и [карте замечаний](docs/customer_gap_matrix.md). Исходные документы заказчика в репозитории отсутствуют.
+Описание поддерживаемых проверок — в [docs/checks.md](docs/checks.md). Методика и границы отдельного эксперимента — в [docs/evaluation_report.md](docs/evaluation_report.md). Обезличенные результаты проверки шести комплектов заказчика — в [docs/customer_validation.json](docs/customer_validation.json) и [карте замечаний](docs/customer_gap_matrix.md). Если исходные документы заказчика доступны локально, сводку можно повторить командой `python scripts/refresh_customer_validation.py ПУТЬ_К_customer_docs`; сравнение выполняется без E5 и LLM, чтобы результат не зависел от наличия моделей. Исходные документы заказчика в репозитории отсутствуют.
 
 ## Материалы сдачи
 
