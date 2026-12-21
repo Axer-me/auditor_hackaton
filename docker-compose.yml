@@ -1,0 +1,9 @@
+services:
+  auditor:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AUDITOR_MODEL_DIR: /models
+    volumes:
+      - ${AUDITOR_MODEL_DIR:-./models}:/models
